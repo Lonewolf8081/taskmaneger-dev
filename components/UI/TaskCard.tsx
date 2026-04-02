@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Task, TaskStatus, useTaskContext } from "@/app/context/TaskContext";
+import { Task, FullTask, TaskStatus, useTaskContext } from "@/app/context/TaskContext";
 import Badge from "./Badge";
 import Button from "./Button";
 import Modal from "./Modal";
@@ -7,7 +7,7 @@ import LogHoursForm from "../LogHoursForm";
 import styles from "./TaskCard.module.css";
 
 interface TaskCardProps {
-  task: Task;
+  task: FullTask;
   onApprove?: (id: string) => void;
   onReject?: (id: string) => void;
   showActions?: boolean;

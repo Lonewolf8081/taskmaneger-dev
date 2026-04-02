@@ -26,6 +26,18 @@
   color: var(--text-primary);
   font-size: 15px;
   transition: var(--transition-fast);
+  width: 100%;
+}
+
+/* Custom styling for date inputs to match premium look */
+.inputGroup input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.inputGroup input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
 }
 
 .inputGroup input:focus,

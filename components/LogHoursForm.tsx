@@ -28,7 +28,10 @@ export default function LogHoursForm({ taskId, onSuccess }: LogHoursFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={styles.form} style={{ minWidth: "350px" }}>
+      <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginBottom: "12px" }}>
+        Enter the number of hours you spent on this task today.
+      </p>
       <div className={styles.inputGroup}>
         <label htmlFor="date">Date</label>
         <input
@@ -52,6 +55,7 @@ export default function LogHoursForm({ taskId, onSuccess }: LogHoursFormProps) {
           onChange={(e) => setHours(e.target.value)}
           placeholder="e.g. 2.5"
           required
+          autoFocus
         />
       </div>
 
