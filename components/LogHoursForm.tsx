@@ -19,7 +19,7 @@ export default function LogHoursForm({ taskId, onSuccess }: LogHoursFormProps) {
     if (!hours || isNaN(Number(hours)) || !date) return;
 
     addTimeLog(taskId, {
-      date: new Date(date).toISOString(),
+      date: new Date(date),
       hours: Number(hours),
       description,
     });

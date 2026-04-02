@@ -4,6 +4,7 @@ import { useTaskContext } from "@/app/context/TaskContext";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import Login from "./Login";
+import ForcePasswordChange from "./ForcePasswordChange";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const { currentUser } = useTaskContext();
@@ -12,6 +13,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
   return (
     <div className="app-container">
+      <ForcePasswordChange />
       <Sidebar />
       <div className="main-content">
         <Header />

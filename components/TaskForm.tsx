@@ -25,7 +25,7 @@ export default function TaskForm({ onSuccess, isAdminAssigning = false }: TaskFo
       title,
       description,
       assigneeId,
-      dueDate: dueDate || undefined,
+      dueDate: dueDate ? new Date(dueDate) : null,
       createdById: currentUser.id,
     }, isAdminAssigning ? "NOT_STARTED" : "NOT_STARTED");
 

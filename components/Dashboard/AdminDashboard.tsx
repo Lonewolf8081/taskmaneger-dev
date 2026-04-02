@@ -8,11 +8,13 @@ import Button from "../UI/Button";
 import Modal from "../UI/Modal";
 import TaskForm from "../TaskForm";
 import BroadcastForm from "../BroadcastForm";
+import AddUserForm from "../AddUserForm";
 
 export default function AdminDashboard() {
   const { tasks, currentUser, updateTaskStatus, users } = useTaskContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBroadcastOpen, setIsBroadcastOpen] = useState(false);
+  const [isUserModalOpen, setIsUserModalOpen] = useState(false);
 
   if (!currentUser) return null;
 
@@ -33,6 +35,9 @@ export default function AdminDashboard() {
         <div style={{ display: 'flex', gap: '12px' }}>
           <Button variant="secondary" onClick={() => setIsBroadcastOpen(true)}>
             📢 Broadcast Announce
+          </Button>
+          <Button variant="secondary" onClick={() => setIsUserModalOpen(true)}>
+            + Add User
           </Button>
           <Button variant="primary" onClick={() => setIsModalOpen(true)}>
             + Assign Work
@@ -112,6 +117,14 @@ export default function AdminDashboard() {
         title="Send Global Announcement"
       >
         <BroadcastForm onSuccess={() => setIsBroadcastOpen(false)} />
+      </Modal>
+
+      <Modal 
+        isOpen={isUserModalOpen} 
+        onClose={() => setIsUserModalOpen(false)} 
+        title="Create New User"
+      >
+        <AddUserForm onSuccess={() => setIsUserModalOpen(false)} />
       </Modal>
     </div>
   );

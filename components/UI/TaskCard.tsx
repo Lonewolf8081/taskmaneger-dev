@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Task, useTaskContext } from "@/app/context/TaskContext";
+import { Task, TaskStatus, useTaskContext } from "@/app/context/TaskContext";
 import Badge from "./Badge";
 import Button from "./Button";
 import Modal from "./Modal";
@@ -26,7 +26,7 @@ export default function TaskCard({ task, onApprove, onReject, showActions = fals
     <div className={styles.card}>
       <div className={styles.header}>
         <h3 className={styles.title}>{task.title}</h3>
-        <Badge status={task.status} />
+        <Badge status={task.status as TaskStatus} />
       </div>
       
       <p className={styles.description}>{task.description}</p>
