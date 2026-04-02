@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../app/generated/prisma"
@@ -13,33 +11,33 @@ datasource db {
 }
 
 model User {
-  id          String   @id @default(cuid())
-  name        String
-  username    String   @unique
-  password    String   @default("1234")
-  role        String   @default("EMPLOYEE")
-  avatar      String   @default("🤷‍♂️")
-  phone       String?
-  email       String   @unique
-  designation String?
-  department  String?
-  employeeId  String   @unique
-  tasks       Task[]   @relation("assignedTasks")
-  createdTasks Task[]  @relation("createdTasks")
-  broadcasts  BroadcastMessage[]
+  id           String             @id @default(cuid())
+  name         String
+  username     String             @unique
+  password     String             @default("1234")
+  role         String             @default("EMPLOYEE")
+  avatar       String             @default("🤷‍♂️")
+  phone        String?
+  email        String             @unique
+  designation  String?
+  department   String?
+  employeeId   String             @unique
+  tasks        Task[]             @relation("assignedTasks")
+  createdTasks Task[]             @relation("createdTasks")
+  broadcasts   BroadcastMessage[]
 }
 
 model Task {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   title       String
   description String
-  status      String   @default("NOT_STARTED")
+  status      String    @default("NOT_STARTED")
   assigneeId  String
   createdById String
-  createdAt   DateTime @default(now())
+  createdAt   DateTime  @default(now())
   dueDate     DateTime?
-  assignee    User     @relation("assignedTasks", fields: [assigneeId], references: [id])
-  createdBy   User     @relation("createdTasks", fields: [createdById], references: [id])
+  assignee    User      @relation("assignedTasks", fields: [assigneeId], references: [id])
+  createdBy   User      @relation("createdTasks", fields: [createdById], references: [id])
   timeLogs    TimeLog[]
 }
 
@@ -53,9 +51,9 @@ model TimeLog {
 }
 
 model BroadcastMessage {
-  id          String   @id @default(cuid())
-  message     String
-  authorId    String
-  createdAt   DateTime @default(now())
-  author      User     @relation(fields: [authorId], references: [id])
+  id        String   @id @default(cuid())
+  message   String
+  authorId  String
+  createdAt DateTime @default(now())
+  author    User     @relation(fields: [authorId], references: [id])
 }
